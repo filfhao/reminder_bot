@@ -65,3 +65,10 @@ confirm_keyboard = InlineKeyboardMarkup([
         InlineKeyboardButton("❌ Cancel", callback_data="cancel_changes")
     ]
 ])
+
+confirm_delete_keyboard = InlineKeyboardMarkup([
+    [
+        InlineKeyboardButton("✅ Confirm", callback_data = "confirm_delete"),
+        InlineKeyboardButton("❌ Cancel", callback_data="cancel_delete")
+    ]
+])
