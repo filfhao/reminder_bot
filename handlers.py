@@ -145,8 +145,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(events, reply_markup=inline_keyboard)
         return
     if text == get_contact_text:
-        user_tg_id = update.effective_user.id
         await update.message.reply_text("You can reach me here:", reply_markup=contact_button)
+        return
+    if text == get_uni_schedule_text:
+        await update.message.reply_text("Coming soon...")
         return
 
 #Editing events
