@@ -3,7 +3,7 @@ from config import BOT_USERNAME
 from telegram.ext import ContextTypes
 from responses import handle_response
 from db_connection import select, add_event,edit_event,delete_event,event_exists, get_event, get_event_data, format_event, mark_reminded, mark_not_reminded, reschedule_event
-from keyboard import main_keyboard, get_events_text, get_uni_schedule_text, get_contact_text, inline_keyboard, recurrence_keyboard, remind_keyboard, edit_keyboard,confirm_keyboard,confirm_delete_keyboard
+from keyboard import main_keyboard, get_events_text, get_uni_schedule_text, get_contact_text, inline_keyboard, recurrence_keyboard, remind_keyboard, edit_keyboard,confirm_keyboard,confirm_delete_keyboard, contact_button
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
@@ -11,22 +11,25 @@ from zoneinfo import ZoneInfo
 #Commands
 async def start_command(update, context):
     await update.message.reply_text(
-        "👋 Hello! Nice to meet you!\n\n"
-        "What would you like to do?",
+        "👋 Hi there! Nice to meet you!\n\n"
+        "I can remind you about your events, so you don't miss anything\n\n",
         reply_markup = main_keyboard
     )
 
-
-
 async def help_command(update, context):
     await update.message.reply_text(
-        "Hey! 👋 Here's what I can do:\n\n"
-        "🌤 Weather — get the current weather in any city\n"
-        "💱 Currency — check exchange rates\n"
-        "✉️ Contact the owner — get in touch with me\n\n"
-        "Just choose an option from the keyboard below! 😊")
+        "Hey!👋 Here's what I can do:\n\n"
+        "📆 My events — see all your events\n"
+        "➕ Add event — create a new event with a reminder\n"
+        "✏️ Edit event — change an event\n"
+        "🗑️ Delete event — remove an event\n\n"
+        "✉️ Contact — send a message to my creator\n\n"
+        "Just choose an option from the keyboard below! 😊",
+        reply_markup = main_keyboard
+    )
 
 def parse_datetime(text):
+
     try:
         return datetime.strptime(
             text,
@@ -140,6 +143,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         user_tg_id = update.effective_user.id
         events = select(user_tg_id)
         await update.message.reply_text(events, reply_markup=inline_keyboard)
+        return
+    if text == get_contact_text:
+        user_tg_id = update.effective_user.id
+        await update.message.reply_text("You can reach me here:", reply_markup=contact_button)
         return
 
 #Editing events

@@ -11,6 +11,13 @@ main_keyboard = ReplyKeyboardMarkup(
     ], resize_keyboard=True
 )
 
+contact_button = InlineKeyboardMarkup([
+    [InlineKeyboardButton(
+        "Message me on Telegram",
+        url="https://t.me/filfhao"
+    )]
+])
+
 inline_keyboard = InlineKeyboardMarkup([
     [
         InlineKeyboardButton("➕ Add event", callback_data = "add_event"),

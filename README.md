@@ -79,5 +79,4 @@ A background job runs every minute. It sends the reminders that are due and move
 ## Planned
 
 - university schedule for my group
-- a "Contact" button
-- don't lose reminders when the bot is offline
+
